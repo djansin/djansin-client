@@ -1,0 +1,15 @@
+services:
+  client:
+    build:
+      context: .
+      dockerfile: ./docker/Dockerfile
+      target: runner
+      args:
+        NODE_TAG: ${NODE_TAG:-latest}
+        NGINX_TAG: ${NGINX_TAG:-latest}
+    container_name: ${COMPOSE_PROJECT_NAME}_client
+    env_file:
+      - ./envs/.env.client
+    ports:
+      - "${SERVER_PORT:-8080}:3000"
+    restart: unless-stopped
